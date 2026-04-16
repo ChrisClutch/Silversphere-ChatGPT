@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilverSphere Capital — The Inflection Point</title>
+
+<style>
+:root{
+  --bg:#0b0b0c;
+  --card:#151517;
+  --text:#f1f1f3;
+  --muted:#9c9ca3;
+  --accent:#d19a5a;
+  --accent-dim:#7a5631;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* PROGRESS BAR */
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  background:var(--accent);
+  width:0%;
+  z-index:999;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding:0 8%;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle at 30% 40%, rgba(209,154,90,0.15), transparent 60%);
+  animation: drift 18s linear infinite;
+}
+
+@keyframes drift{
+  0%{transform:translate(0,0)}
+  50%{transform:translate(-10%, -10%)}
+  100%{transform:translate(0,0)}
+}
+
+.hero h1{
+  font-size:clamp(3rem,6vw,5.5rem);
+  line-height:1.05;
+  max-width:900px;
+}
+
+.hero p{
+  margin-top:25px;
+  color:var(--muted);
+  font-size:1.2rem;
+  max-width:600px;
+}
+
+.accent{
+  color:var(--accent);
+}
+
+/* SECTIONS */
+section{
+  padding:110px 8%;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-title{
+  margin-bottom:70px;
+}
+
+.section-title h2{
+  font-size:2.6rem;
+}
+
+.section-title p{
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  gap:40px;
+}
+
+.grid-3{
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.card{
+  background:var(--card);
+  padding:32px;
+  border-radius:14px;
+  transition:.35s ease;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(209,154,90,0.3);
+}
+
+/* TEAM */
+.profile-img{
+  height:220px;
+  background:#222;
+  border-radius:10px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+  font-size:0.85rem;
+}
+
+/* TIMELINE */
+.timeline{
+  border-left:2px solid rgba(255,255,255,0.1);
+  padding-left:30px;
+}
+
+.timeline-item{
+  margin-bottom:40px;
+  position:relative;
+}
+
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-36px;
+  top:5px;
+  width:12px;
+  height:12px;
+  background:var(--accent);
+  border-radius:50%;
+}
+
+/* METRICS */
+.metrics{
+  display:flex;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.metric{
+  font-size:2.5rem;
+  font-weight:600;
+}
+
+.metric span{
+  display:block;
+  font-size:0.9rem;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* FADE */
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s ease;
+}
+
+.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* FOOTER */
+footer{
+  padding:60px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid #222;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  section{padding:90px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>
+      The Future Isn’t Found.<br>
+      <span class="accent">It’s Recognized Early.</span>
+    </h1>
+    <p>
+      SilverSphere Capital operates at the inflection point — where overlooked cities,
+      mispriced assets, and emerging demand curves converge before the market reacts.
+    </p>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section>
+  <div class="container">
+    <div class="section-title fade">
+      <h2>We See the Pattern Before It Becomes Obvious</h2>
+      <p>Others wait for validation. We act on signal.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card fade">
+        <h3>Pattern Recognition</h3>
+        <p>Macro shifts reveal themselves early — in data, behavior, and capital movement. We track the signal before consensus forms.</p>
+      </div>
+
+      <div class="card fade">
+        <h3>Conviction Timing</h3>
+        <p>The highest returns exist before validation. We deploy capital when risk is misunderstood, not eliminated.</p>
+      </div>
+
+      <div class="card fade">
+        <h3>Execution Dominance</h3>
+        <p>We don’t wait for outcomes — we build them. Control of execution is where vision becomes inevitability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALEM -->
+<section>
+  <div class="container">
+    <div class="section-title fade">
+      <h2>Why Salem. Why Now.</h2>
+    </div>
+
+    <div class="metrics fade">
+      <div class="metric">383<span>Units at The Cannery</span></div>
+      <div class="metric">2026<span>Execution Start</span></div>
+      <div class="metric">Phase I<span>Immediate Development</span></div>
+    </div>
+
+    <p class="fade" style="margin-top:40px; max-width:700px;">
+      Salem is entering a structural shift — population growth, supply constraints,
+      and institutional attention are converging. While others focus on saturated markets,
+      SilverSphere is positioned ahead of the curve.
+    </p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="container">
+    <div class="section-title fade">
+      <h2>The Cannery Timeline</h2>
+    </div>
+
+    <div class="timeline fade">
+      <div class="timeline-item">
+        <h3>Early 2026</h3>
+        <p>SilverSphere assumes control of The Cannery redevelopment.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>May 2026</h3>
+        <p>Property closing — capital aligned and execution begins.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Immediate</h3>
+        <p>Demolition and site preparation with no delay.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Phase I</h3>
+        <p>383-unit development redefining Salem’s urban core.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section>
+  <div class="container">
+    <div class="section-title fade">
+      <h2>The Operators Behind the Vision</h2>
+    </div>
+
+    <div class="grid grid-3">
+
+      <div class="card fade">
+        <div class="profile-img">[Photo: Aaron Stickney]</div>
+        <h3>Aaron Stickney</h3>
+        <p style="color:var(--accent)">Managing Partner</p>
+        <p>
+          35+ years shaping transformative developments, including Bend’s Old Mill District.
+          Leads execution of The Cannery with precision and long-horizon vision.
+        </p>
+      </div>
+
+      <div class="card fade">
+        <div class="profile-img">[Photo: Josh Wagner]</div>
+        <h3>Josh Wagner</h3>
+        <p style="color:var(--accent)">Partner</p>
+        <p>
+          Venture and strategic investor across aerospace and energy.
+          Identifies macro inflection points before they become visible.
+        </p>
+      </div>
+
+      <div class="card fade">
+        <div class="profile-img">[Photo: Ryan Yates]</div>
+        <h3>Ryan Yates</h3>
+        <p style="color:var(--accent)">Operations</p>
+        <p>
+          Brings financial clarity and operational discipline to complex investment structures.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section>
+  <div class="container">
+    <div class="section-title fade">
+      <h2>Positioned Before the Shift</h2>
+    </div>
+
+    <p class="fade" style="max-width:700px;">
+      By the time opportunity is obvious, it’s gone.
+      SilverSphere Capital operates earlier — where conviction matters,
+      timing is everything, and execution defines the future of a city.
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 SilverSphere Capital
+</footer>
+
+<script>
+// SCROLL PROGRESS
+window.addEventListener('scroll', () => {
+  let scroll = window.scrollY;
+  let height = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (scroll / height) * 100 + "%";
+});
+
+// FADE-IN
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
