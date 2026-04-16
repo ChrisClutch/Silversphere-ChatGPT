@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilverSphere Capital | Extreme Heroes of Salem</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #f0f0f0;
+            --accent: #d4a017;
+            --dark: #111111;
+            --charcoal: #1f1f1f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10,10,10,0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            color: white;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 50px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        section {
+            padding: 160px 0;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+        
+        /* HERO - EXTREME */
+        .hero {
+            height: 100vh;
+            min-height: 900px;
+            background: linear-gradient(rgba(10,10,10,0.65), rgba(10,10,10,0.85)), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 1100px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212,160,23,0.25);
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            padding: 14px 40px;
+            border-radius: 60px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(212,160,23,0.4);
+        }
+        
+        .hero h1 {
+            font-size: clamp(4.5rem, 10vw, 9rem);
+            line-height: 0.95;
+            margin-bottom: 28px;
+        }
+        
+        .hero .tagline {
+            font-size: 2.1rem;
+            max-width: 34ch;
+            opacity: 0.95;
+            margin-bottom: 60px;
+        }
+        
+        .cta-button {
+            background: var(--accent);
+            color: #111;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 24px 64px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.08) translateY(-8px);
+            box-shadow: 0 30px 60px rgba(212,160,23,0.4);
+        }
+        
+        /* TEAM - EXTREME HEROES */
+        .team-section {
+            background: var(--charcoal);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 80px;
+        }
+        
+        .team-member {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #111;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .team-member:hover {
+            transform: scale(1.06) translateY(-30px);
+            box-shadow: 0 80px 140px rgba(212,160,23,0.25);
+        }
+        
+        .team-image {
+            height: 620px;
+            position: relative;
+        }
+        
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .team-member:hover .team-image img {
+            transform: scale(1.12);
+        }
+        
+        .team-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, #0a0a0a 60%, #0a0a0a);
+            padding: 80px 50px 50px;
+            color: white;
+        }
+        
+        .team-overlay h3 {
+            font-size: 2.8rem;
+            line-height: 1;
+        }
+        
+        .team-role {
+            color: var(--accent);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .team-bio {
+            padding: 50px 50px 60px;
+            font-size: 1.15rem;
+            opacity: 0.9;
+        }
+        
+        /* Philosophy */
+        .philosophy {
+            background: #111;
+        }
+        
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 50px;
+        }
+        
+        .philosophy-card {
+            background: var(--charcoal);
+            padding: 60px 50px;
+            border-radius: 16px;
+            transition: transform 0.4s ease;
+        }
+        
+        .philosophy-card:hover {
+            transform: translateY(-15px);
+        }
+        
+        .philosophy-card h3 {
+            font-size: 2.1rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        /* Cannery */
+        .cannery {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+        }
+        
+        .cannery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 100px;
+            align-items: center;
+        }
+        
+        .cannery-image {
+            height: 580px;
+            background: url('https://picsum.photos/id/201/1400/900') center/cover;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .cannery-image::before {
+            content: "THE CANNERY";
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            background: var(--accent);
+            color: #111;
+            font-weight: 800;
+            padding: 16px 48px;
+            font-size: 1.4rem;
+            border-radius: 8px;
+        }
+        
+        /* Salem */
+        .salem {
+            background: var(--dark);
+            text-align: center;
+        }
+        
+        .salem h2 {
+            font-size: 4.4rem;
+            line-height: 1.05;
+            max-width: 24ch;
+            margin: 0 auto 48px;
+        }
+        
+        footer {
+            background: #050505;
+            padding: 140px 0 80px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1.1s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .extreme-label {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: rgba(212,160,23,0.9);
+            color: #111;
+            font-weight: 800;
+            padding: 10px 26px;
+            font-size: 1rem;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SILVERSPHERE</div>
+            <div class="nav-links">
+                <a href="#philosophy">Our Edge</a>
+                <a href="#team">The Extreme Team</a>
+                <a href="#cannery">The Cannery</a>
+                <a href="#salem">Salem Rising</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <div class="hero-badge">SALEM • OREGON 2026</div>
+                <h1>NOTHING<br>ORDINARY<br>ABOUT THIS<br>TEAM.</h1>
+                <p class="tagline">They summit mountains, launch over canyons, and ride massive waves — all while reshaping Salem into Oregon’s boldest city.</p>
+                <a href="#team" class="cta-button">MEET THE EXTREME HEROES</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy" id="philosophy">
+        <div class="container">
+            <div class="section-header fade-in" style="text-align:center;margin-bottom:100px;">
+                <span style="color:var(--accent);">THE SILVERSPHERE WAY</span>
+                <h2 style="font-size:3.6rem;">We don’t wait for the future.<br>We charge straight at it.</h2>
+            </div>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-card fade-in">
+                    <h3>01 — Summit the Impossible</h3>
+                    <p>Like standing on top of Everest, we see the entire landscape before anyone else. That’s how we spotted Salem’s transformation years ahead.</p>
+                </div>
+                <div class="philosophy-card fade-in">
+                    <h3>02 — Launch the Jump</h3>
+                    <p>When opportunity appears, we don’t hesitate. We throttle full speed and fly — turning old industrial sites into thriving neighborhoods.</p>
+                </div>
+                <div class="philosophy-card fade-in">
+                    <h3>03 — Ride the Wave</h3>
+                    <p>Finance, operations, and execution must be mastered with power and grace. We harness every force to deliver massive wins for Salem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXTREME TEAM -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-header fade-in" style="text-align:center;margin-bottom:110px;">
+                <span style="color:var(--accent);">THE HEROES</span>
+                <h2 style="font-size:3.8rem;">Meet the men who live extreme — and build extreme for Salem.</h2>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Aaron Stickney - Everest -->
+                <div class="team-member fade-in">
+                    <div class="team-image">
+                        <img src="https://picsum.photos/id/1016/1200/1400" alt="Aaron Stickney standing triumphantly at the summit of Mount Everest, extreme mountaineer hero pose, snow and dramatic sky" style="filter: contrast(1.1) saturate(1.2);">
+                        <div class="extreme-label">EVEREST SUMMIT</div>
+                    </div>
+                    <div class="team-overlay">
+                        <h3>Aaron Stickney</h3>
+                        <div class="team-role">Co-Founder &amp; Managing Partner</div>
+                    </div>
+                    <div class="team-bio">
+                        <p>35+ years conquering real estate mountains. From Bend’s Old Mill District to leading The Cannery redevelopment in Salem starting May 2026. When others see obstacles, Aaron plants the flag on the summit.</p>
+                    </div>
+                </div>
+                
+                <!-- Josh Wagner - Motorcycle Jump -->
+                <div class="team-member fade-in">
+                    <div class="team-image">
+                        <img src="https://picsum.photos/id/133/1200/1400" alt="Josh Wagner launching mid-air on a dirt bike over a massive canyon jump, extreme adrenaline action" style="filter: contrast(1.1) saturate(1.2);">
+                        <div class="extreme-label">CANYON LAUNCH</div>
+                    </div>
+                    <div class="team-overlay">
+                        <h3>Josh Wagner</h3>
+                        <div class="team-role">Co-Founder &amp; Partner</div>
+                    </div>
+                    <div class="team-bio">
+                        <p>Venture capital daredevil with deep roots in aerospace and energy. Josh identifies the biggest jumps in the market and launches SilverSphere Capital straight over them — turning bold vision into Salem’s future.</p>
+                    </div>
+                </div>
+                
+                <!-- Ryan Yates - Kite Surfing -->
+                <div class="team-member fade-in">
+                    <div class="team-image">
+                        <img src="https://picsum.photos/id/201/1200/1400" alt="Ryan Yates powerfully kite-surfing on massive ocean waves, extreme action and control" style="filter: contrast(1.1) saturate(1.2);">
+                        <div class="extreme-label">MEGA WAVE RIDER</div>
+                    </div>
+                    <div class="team-overlay">
+                        <h3>Ryan Yates</h3>
+                        <div class="team-role">Leadership Team — Operations &amp; Finance</div>
+                    </div>
+                    <div class="team-bio">
+                        <p>Master of momentum and precision. Ryan rides the wild forces of accounting, operations, and alternative investments with power and skill, ensuring every heroic move at SilverSphere lands perfectly for Salem’s renaissance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE CANNERY -->
+    <section class="cannery" id="cannery">
+        <div class="container">
+            <div class="cannery-grid">
+                <div class="fade-in">
+                    <span style="color:var(--accent);font-weight:700;letter-spacing:4px;font-size:1.1rem;">MAY 2026 — FULL THROTTLE</span>
+                    <h2 style="font-size:4rem;line-height:1.05;margin:40px 0 50px;">The Cannery.<br>Demolition starts immediately.<br>383 apartments incoming.</h2>
+                    <p style="font-size:1.35rem;max-width:520px;opacity:0.9;">
+                        Aaron Stickney took the helm early 2026. Closing in May. Immediate demolition. Phase 1 will deliver a bold new chapter for Salem — built with the same fearless spirit these heroes bring to every challenge.
+                    </p>
+                </div>
+                <div class="cannery-image fade-in"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SALEM RISING -->
+    <section class="salem" id="salem">
+        <div class="container">
+            <div class="fade-in">
+                <h2>Salem isn’t waiting.<br>These heroes aren’t waiting.<br>The future is being built right now.</h2>
+                <p style="font-size:1.6rem;max-width:780px;margin:60px auto 0;opacity:0.85;">
+                    Extreme vision. Extreme execution. Celebrating the bold transformation of Oregon’s capital city — one heroic project at a time.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">SILVERSPHERE CAPITAL</div>
+            <p style="max-width:520px;margin:0 auto 70px;opacity:0.7;font-size:1.15rem;">
+                Pattern-spotting summiteers.<br>
+                Canyon-jumping visionaries.<br>
+                Wave-riding masters of momentum.<br><br>
+                Proudly turning Salem into Oregon’s next legendary success story.
+            </p>
+            <div style="opacity:0.5;">© 2026 SilverSphere Capital • Salem, Oregon</div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fade in on scroll
+        function handleScroll() {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+        
+        console.log('%cSilverSphere Capital — Extreme Heroes Edition', 'color:#d4a017; font-size:14px; font-family:monospace;');
+    </script>
+</body>
+</html>
